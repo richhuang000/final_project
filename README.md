@@ -3,9 +3,8 @@
 A Python package for acquiring, cleaning, and evaluating NBA player statistics from [Basketball-Reference](https://www.basketball-reference.com/). This package automates multi-season data scraping (per-game, totals, advanced, play-by-play, and adjusted shooting) and computes a custom composite player score to rank top performers by season and position.
 
 ## Project Links
-* **Project Website & Technical Report:** [Add your GitHub Pages URL here]
+* **Project Website:** [Add your GitHub Pages URL here]
 * **Interactive Streamlit App:** [Add your Streamlit App URL here]
-* **Data Dictionary & Datasets:** [Link to your `data/` folder or dataset URL]
 
 ---
 
@@ -45,7 +44,7 @@ from basketball_analysis import player_scores
 
 # Scrape 2023–2024 seasons and rank the top Point Guard each year
 top_pgs = player_scores(start_year=2023, end_year=2024, position="PG")
-print(top_pgs)
+
 ```
 
 You can also use the cleaning and filtering utilities on your own DataFrames:
