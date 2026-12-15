@@ -1,7 +1,6 @@
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-import time
 
 # Scrape data from basketball-reference.com
 def retrieve_data(url):
@@ -29,7 +28,22 @@ def retrieve_data(url):
     nba_data = pd.DataFrame(rows)
     return nba_data
 
-# Creates a "score" column to the filtered DataFrame
+
+# Creates a list of players and their metrics 
+# to be converted into a DataFrame
+def list_helper(grading_dfs):
+    best_players = []
+    for year, df in grading_dfs.items():
+        top_row = grader(df).iloc[0]
+        best_players.append({
+            "year": year,
+            "player": top_row["name_display"],
+            "score": top_row["score"]
+        })
+    return best_players
+    
+# Creates a "score" column to the filtered DataFrame 
+# and returns the player and his score
 def grader(df):
     df = df.copy()
     cols = ["pts_per_g", "plus_minus_net", "ast_per_g", "ts_pct", "tov_per_g", "stl_per_g", "blk_per_g", "trb_per_g"]
@@ -48,17 +62,3 @@ def grader(df):
     )
     df_clean = df[["name_display", "score"]].sort_values(by="score", ascending=False)
     return df_clean
-
-# Creates a list of to be converted into a DataFrame
-def list_helper(start_year, end_year):
-    best_pgs = []
-    for year in range(start_year,end_year+1):
-        df = globals()[f"nba_{year}_grading_metrics"]
-        top_row = grader(df).iloc[0]
-        best_pgs.append({
-            "year": year,
-            "player": top_row["name_display"],
-            "score": top_row["score"]
-        })
-    return best_pgs
-    

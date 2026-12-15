@@ -1,4 +1,4 @@
-# final-project: NBA Player Stats & Grading Package
+# NBA Player Stats & Grading Package
 
 A Python package for acquiring, cleaning, and evaluating NBA player statistics from [Basketball-Reference](https://www.basketball-reference.com/). This package automates multi-season data scraping (per-game, totals, advanced, play-by-play, and adjusted shooting) and computes a custom composite player score to rank top performers by season and position.
 
@@ -36,7 +36,7 @@ uv sync
 Run the full scraping, merging, and grading pipeline for a range of seasons and filter by position (e.g., `"PG"` for point guards):
 
 ```python
-from final_project import player_scores
+from basketball_analysis import player_scores
 
 # Scrape 2023–2024 seasons and rank the top Point Guard each year
 top_pgs = player_scores(start_year=2023, end_year=2024, position="PG")
@@ -46,16 +46,17 @@ print(top_pgs)
 You can also use the cleaning and filtering utilities on your own DataFrames:
 
 ```python
-from final_project import focus_position, column_filter, grader
+from basketball_analysis import focus_position, column_filter, grader
+
+from basketball_analysis import *
 
 # Filter to point guards and remove multi-team duplicate rows
-pg_df = focus_position(raw_df, position="PG")
+per_game_dfs = per_game_dataset(2026, 2026)
+per_game_df = per_game_dfs[2026]
+pg_df = focus_position(per_game_df, position="PG").head()
 
 # Select specific columns
-subset_df = column_filter(pg_df, "name_display", "pos", "pts_per_g", "ast_per_g")
-
-# Score and sort players
-ranked_df = grader(pg_df)
+subset_df = column_filter(pg_df, "name_display", "pos", "pts_per_g", "ast_per_g").head()
 ```
 
 ## Package Functions
