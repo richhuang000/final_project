@@ -11,7 +11,12 @@ A Python package for acquiring, cleaning, and evaluating NBA player statistics f
 
 ## Installation
 
-This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
+This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management. Ensure uv and python are both up to date. Use the latest version of python available, but 3.14 will suffice for this package.
+
+```bash
+uv self update
+uv python install 3.14
+```
 
 ### Install as a package (from GitHub)
 ```bash
