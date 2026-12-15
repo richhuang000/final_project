@@ -15,7 +15,7 @@ This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
 
 ### Install as a package (from GitHub)
 ```bash
-uv add "git+[https://github.com/richhuang000/final-project](https://github.com/richhuang000/final-project)"
+uv add "git+https://github.com/richhuang000/final_project"
 
 ```
 
@@ -24,7 +24,7 @@ uv add "git+[https://github.com/richhuang000/final-project](https://github.com/r
 Clone the repository and sync the environment using `uv.lock`:
 
 ```bash
-git clone [https://github.com/richhuang000/final-project.git](https://github.com/richhuang000/final-project.git)
+git clone https://github.com/richhuang000/final_project.git
 cd final-project
 uv sync
 ```
