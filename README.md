@@ -30,7 +30,7 @@ Clone the repository and sync the environment using `uv.lock`:
 
 ```bash
 git clone https://github.com/richhuang000/final_project.git
-cd final-project
+cd final_project
 uv sync
 ```
 
