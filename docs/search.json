@@ -14,6 +14,76 @@
     "text": "Avid basketball fans are always debating who the best players of all time are. To support their claims, some give weight to specific statistical measures, some use accolades earned in the player’s career, and others simply use the eye test. We developed a grading system to resolve this issue. It assigns each player a composite score based on selected recorded metrics found on Basketball-Reference.\nUsers who wish to perform their own analysis using this grading system can follow the tutorial to install the Python package linked at the top of the webpage. Our exploratory analysis primarily focuses on point guards, but our package allows users the flexibility to filter by other positions or none at all. We also developed a Streamlit app for users to play with interactive dashboards and images. Click here to navigate to the app.\n\n\n\nPoint Guards"
   },
   {
+    "objectID": "technical_report.html",
+    "href": "technical_report.html",
+    "title": "NBA Player Stats & Grading: Technical Report",
+    "section": "",
+    "text": "This project demonstrates ability to formulate a question, acquire data, process and clean said data, analyze the data, and create a package to recreate the process and allow for additional exploration within a six-week timeframe.\n\n\nThe question we initially chose was “Who is the best point guard in the NBA?”\n\n\n\nWith a plethora of metrics to choose from, we wanted to evaluate the metrics that were truly most useful for our question about specifically point guards. With 130 factors observed, we had to remove redundant metrics, account for base success rate in scoring, number of possessions, and playtime within a game. We also considered injuries and other confounding factors. Giving player value a distinct scale allows us to interpret our findings more easily and compare players and their performances.\n\n\n\nWe decided to keep the scope of the project within the regular season playoffs from 2000-2026. With Olympics, injuries, playoffs, other titles and awards, and the All-Star games and teams, it would make our findings easier to interpret. With a timetable of a few working days given our schedules outside of this course, we felt this was a course of action that would both respect our time and stretch our abilities.\nOur final question was: “Who is the best point guard in the 2000-2026 regular season in the NBA?”"
+  },
+  {
+    "objectID": "technical_report.html#the-motivating-question",
+    "href": "technical_report.html#the-motivating-question",
+    "title": "NBA Player Stats & Grading: Technical Report",
+    "section": "",
+    "text": "The question we initially chose was “Who is the best point guard in the NBA?”"
+  },
+  {
+    "objectID": "technical_report.html#why-evaluating-player-value-matters",
+    "href": "technical_report.html#why-evaluating-player-value-matters",
+    "title": "NBA Player Stats & Grading: Technical Report",
+    "section": "",
+    "text": "With a plethora of metrics to choose from, we wanted to evaluate the metrics that were truly most useful for our question about specifically point guards. With 130 factors observed, we had to remove redundant metrics, account for base success rate in scoring, number of possessions, and playtime within a game. We also considered injuries and other confounding factors. Giving player value a distinct scale allows us to interpret our findings more easily and compare players and their performances."
+  },
+  {
+    "objectID": "technical_report.html#project-scope-boundaries",
+    "href": "technical_report.html#project-scope-boundaries",
+    "title": "NBA Player Stats & Grading: Technical Report",
+    "section": "",
+    "text": "We decided to keep the scope of the project within the regular season playoffs from 2000-2026. With Olympics, injuries, playoffs, other titles and awards, and the All-Star games and teams, it would make our findings easier to interpret. With a timetable of a few working days given our schedules outside of this course, we felt this was a course of action that would both respect our time and stretch our abilities.\nOur final question was: “Who is the best point guard in the 2000-2026 regular season in the NBA?”"
+  },
+  {
+    "objectID": "technical_report.html#automated-scraping-collection-workflow",
+    "href": "technical_report.html#automated-scraping-collection-workflow",
+    "title": "NBA Player Stats & Grading: Technical Report",
+    "section": "2.1 Automated Scraping & Collection Workflow",
+    "text": "2.1 Automated Scraping & Collection Workflow\nRich built a web scraper and formatting workflows to collect the data and prepare it for analysis. This involved simple selection and transformation into different filetypes, as well as respecting the ToS of the website and specifically looking at the robots.txt page.\nOther documentation is included in the tutorial of the package, hosted on this website."
+  },
+  {
+    "objectID": "technical_report.html#rationale-behind-analytical-weighting-choices",
+    "href": "technical_report.html#rationale-behind-analytical-weighting-choices",
+    "title": "NBA Player Stats & Grading: Technical Report",
+    "section": "3.1 Rationale Behind Analytical & Weighting Choices",
+    "text": "3.1 Rationale Behind Analytical & Weighting Choices\nPoint guards are typically not as tall or heavy as other basketball players, and are expected to make plays for their team and create scoring opportunities through reading the court and handling the ball. With this in mind, we decided to use the weights listed above, with rebounds and blocks weighted more highly, as they indicate offensive aggressiveness and playmaking which is typically relegated to other roles."
+  },
+  {
+    "objectID": "tutorial.html",
+    "href": "tutorial.html",
+    "title": "Installation",
+    "section": "",
+    "text": "This project uses uv for dependency management."
+  },
+  {
+    "objectID": "tutorial.html#quick-start",
+    "href": "tutorial.html#quick-start",
+    "title": "Installation",
+    "section": "Quick Start",
+    "text": "Quick Start\nRun the full scraping, merging, and grading pipeline for a range of seasons and filter by position (e.g., \"PG\" for point guards):\n\nfrom basketball_analysis import player_scores\n\n# Scrape 2023–2024 seasons and rank the top point guard each year\ntop_pgs = player_scores(start_year=2023, end_year=2024, position=\"PG\")\nprint(top_pgs)\n\n   year       player      score\n0  2023  Luka Dončić  68.167317\n1  2024  Luka Dončić  75.636655\n\n\nYou can also use the cleaning and filtering utilities on your own DataFrames:\n\nfrom basketball_analysis import *\n\n# Filter to point guards and remove multi-team duplicate rows\nper_game_dfs = per_game_dataset(2026, 2026)\nper_game_df = per_game_dfs[2026]\npg_df = focus_position(per_game_df, position=\"PG\").head()\n\nprint(pg_df)\n\n# Select specific columns\nsubset_df = column_filter(pg_df, \"name_display\", \"pos\", \"pts_per_g\", \"ast_per_g\").head()\n\nprint(subset_df)\n\n               name_display age team_name_abbr pos games games_started  \\\n0               Luka Dončić  26            LAL  PG    64            64   \n1   Shai Gilgeous-Alexander  27            OKC  PG    68            68   \n4              Tyrese Maxey  25            PHI  PG    70            70   \n11            Stephen Curry  37            GSW  PG    43            41   \n13            Jalen Brunson  29            NYK  PG    74            74   \n\n   mp_per_g fg_per_g fga_per_g fg_pct  ... orb_per_g drb_per_g trb_per_g  \\\n0      35.8     10.8      22.8   .476  ...       0.6       7.1       7.7   \n1      33.2     10.8      19.4   .553  ...       0.6       3.7       4.3   \n4      38.0      9.9      21.4   .462  ...       0.3       3.8       4.1   \n11     30.9      8.7      18.6   .468  ...       0.4       3.2       3.6   \n13     35.0      9.3      19.9   .467  ...       0.4       2.9       3.3   \n\n   ast_per_g stl_per_g blk_per_g tov_per_g pf_per_g pts_per_g  \\\n0        8.3       1.6       0.5       4.0      2.4      33.5   \n1        6.6       1.4       0.8       2.2      2.0      31.1   \n4        6.6       1.9       0.8       2.4      2.2      28.3   \n11       4.7       1.1       0.4       2.8      1.7      26.6   \n13       6.8       0.8       0.1       2.4      2.3      26.0   \n\n                  awards  \n0   MVP-4,CPOY-8,AS,NBA1  \n1   MVP-1,CPOY-1,AS,NBA1  \n4         CPOY-7,AS,NBA3  \n11                    AS  \n13        CPOY-5,AS,NBA2  \n\n[5 rows x 30 columns]\n               name_display pos pts_per_g ast_per_g\n0               Luka Dončić  PG      33.5       8.3\n1   Shai Gilgeous-Alexander  PG      31.1       6.6\n4              Tyrese Maxey  PG      28.3       6.6\n11            Stephen Curry  PG      26.6       4.7\n13            Jalen Brunson  PG      26.0       6.8"
+  },
+  {
+    "objectID": "tutorial.html#package-functions",
+    "href": "tutorial.html#package-functions",
+    "title": "Installation",
+    "section": "Package Functions",
+    "text": "Package Functions\n\n\n\n\n\n\n\nFunction\nPurpose\n\n\n\n\nplayer_scores(start_year, end_year, position=\"\")\nRuns the full pipeline and returns a DataFrame of the top-scoring player per season.\n\n\nplayer_grading_df(start_year, end_year, position=\"\")\nScrapes and merges Per-Game, Advanced, and Play-by-Play tables into season grading DataFrames.\n\n\nper_game_dataset(start_year, end_year)\nScrapes Basketball-Reference per-game stats for the given year range.\n\n\ntotals_dataset(start_year, end_year)\nScrapes season totals stats.\n\n\nadvanced_dataset(start_year, end_year)\nScrapes advanced stats (including ts_pct).\n\n\nplay_by_play_dataset(start_year, end_year)\nScrapes play-by-play stats (including plus_minus_net).\n\n\nadj_shooting_dataset(start_year, end_year)\nScrapes adjusted shooting stats.\n\n\nfocus_position(df, position=\"\")\nFilters by position (optional) and deduplicates traded players (keep=\"first\").\n\n\ncolumn_filter(df, *args)\nReturns a copy of df containing only the specified columns.\n\n\ngrader(df)\nConverts stat columns to numeric, computes the composite score, and sorts descending. The DataFrame parameter should\n\n\nhave all the metrics necessary for the grader to work.\n\n\n\nretrieve_data(url)\nLow-level scraper that parses a Basketball-Reference stats table into a DataFrame."
+  },
+  {
+    "objectID": "tutorial.html#scoring-formula",
+    "href": "tutorial.html#scoring-formula",
+    "title": "Installation",
+    "section": "Scoring Formula",
+    "text": "Scoring Formula\nThe grader() function evaluates players using a weighted composite score that standardizes True Shooting Percentage (ts_pct) via z-score within each season:\n\\[\n\\text{Score} = 1.5(\\text{PTS}) + 2(\\text{AST}) + z(\\text{TS\\%}) - 3(\\text{TOV}) + \\text{STL} + 2(\\text{BLK}) + \\text{REB} + 0.5(\\text{Net +/-})\n\\]"
+  },
+  {
     "objectID": "point_guard_eda.html",
     "href": "point_guard_eda.html",
     "title": "Exploratory Analysis",

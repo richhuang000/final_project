@@ -12,3 +12,5 @@ website:
         text: Package Tutorial
       - href: point_guard_eda.qmd
         text: Exploratory Analysis
+      - href: technical_report.qmd
+        text: Technical Report
