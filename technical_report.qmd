@@ -75,11 +75,15 @@ One other extensive limitation was related to accolades outside of the regular s
 
 # 6. References, Contributions & Disclosures
 **Data**
+
 [basketball-reference.com](https://basketball-reference.com)
 
 **Contributors**
+
 Rich Huang - built the scraper package and repository, tutorial, and conducted EDA
+
 Henri Ly - built the streamlit app, wrote the technical report, and ensured reproducibility
 
 **AI Assistance Disclosure**
+
 AI was used for formatting, help with code syntax, and aesthetics.
