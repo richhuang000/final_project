@@ -3,7 +3,7 @@
 A Python package for acquiring, cleaning, and evaluating NBA player statistics from [Basketball-Reference](https://www.basketball-reference.com/). This package automates multi-season data scraping (per-game, totals, advanced, play-by-play, and adjusted shooting) and computes a custom composite player score to rank top performers by season and position.
 
 ## Project Links
-* **Project Website:** [Add your GitHub Pages URL here]
+* **Project Website:** https://richhuang000.github.io/final_project
 * **Interactive Streamlit App:** [basketball-analysis.streamlit.app](https://basketball-analysis.streamlit.app)
 
 ---
