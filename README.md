@@ -4,7 +4,7 @@ A Python package for acquiring, cleaning, and evaluating NBA player statistics f
 
 ## Project Links
 * **Project Website:** [Add your GitHub Pages URL here]
-* **Interactive Streamlit App:** [[basketball-analysis.streamlit.app](https://basketball-analysis.streamlit.app)]
+* **Interactive Streamlit App:** [basketball-analysis.streamlit.app(https://basketball-analysis.streamlit.app)]
 
 ---
 
