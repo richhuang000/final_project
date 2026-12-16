@@ -2,6 +2,6 @@
 
 Avid basketball fans are always debating who the best players of all time are. To support their claims, some give weight to specific statistical measures, some use accolades earned in the player's career, and others simply use the eye test. We developed a grading system to resolve this issue. It assigns each player a composite score based on selected recorded metrics found on [Basketball-Reference](https://www.basketball-reference.com/). 
 
-Users who wish to perform their own analysis using this grading system can follow the tutorial to install the Python package linked at the top of the webpage. Our exploratory analysis primarily focuses on point guards, but our package allows users the flexibility to filter by other positions or none at all. We also developed a Streamlit app for users to play with interactive dashboards and images. Click [here](basketball-analysis.streamlit.app) to navigate to the app.
+Users who wish to perform their own analysis using this grading system can follow the tutorial to install the Python package linked at the top of the webpage. Our exploratory analysis primarily focuses on point guards, but our package allows users the flexibility to filter by other positions or none at all. We also developed a Streamlit app for users to play with interactive dashboards and images. Click [here](https://basketball-analysis.streamlit.app) to navigate to the app.
 
 ![Point Guards](images/point_guards.avif)
