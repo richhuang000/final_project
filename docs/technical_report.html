@@ -206,6 +206,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="automated-scraping-collection-workflow">2.1 Automated Scraping &amp; Collection Workflow</h2>
 <p>Rich built a web scraper and formatting workflows to collect the data and prepare it for analysis. This involved simple selection and transformation into different filetypes, as well as respecting the ToS of the website and specifically looking at the <code>robots.txt</code> page.</p>
 <p>Other documentation is included in the tutorial of the package, hosted on this website.</p>
+<hr>
 </section>
 </section>
 <section id="methodology-player-grading-framework" class="level1">
@@ -217,7 +218,7 @@ window.Quarto = {
 &amp;+ \text{REB} + 0.5(\text{Net +/-})
 \end{aligned}
 \]</span></p>
-<p>With weights and interpretation of variables as follows: • 1.5(PTS) – Points Scored: Total points scored by the player, multiplied by 1.5 to reward primary scoring volume. • 2(AST) – Assists: Total passes leading directly to a made basket, weighted at 2 points each to value playmaking and offensive creation slightly higher than individual scoring. • z(TS%) – True Shooting Percentage (Standardized): A measure of shooting efficiency that accounts for two-pointers, three-pointers, and free throws. Multiplying by z (likely a z-score or a custom scaling factor) adjusts the percentage so its impact on the final score is proportional to the rest of the counting stats. • -3(TOV) – Turnovers: Total times the player loses possession to the opposing team, heavily penalized at -3 points each to punish careless ball-handling. • STL – Steals: Total times the player takes the ball away from an opponent, given a baseline weight of 1 point. • 2(BLK) – Blocks: Total opponent shot attempts deflected by the player, weighted at 2 points each to emphasize rim protection. • REB – Total Rebounds: Combined offensive and defensive rebounds secured by the player, given a baseline weight of 1 point. • 0.5(Net +/-) – Net Plus/Minus: The team’s point differential (points scored minus points allowed) while the player is on the court, scaled by 0.5 to factor in overall team impact without letting lineup luck dominate the individual score.</p>
+<p>With weights and interpretation of variables as follows: - <strong>1.5(PTS) – Points Scored:</strong> Total points scored by the player, multiplied by 1.5 to reward primary scoring volume. - <strong>2(AST) – Assists:</strong> Total passes leading directly to a made basket, weighted at 2 points each to value playmaking and offensive creation slightly higher than individual scoring. - <strong>z(TS%) – True Shooting Percentage (Standardized):</strong> A measure of shooting efficiency that accounts for two-pointers, three-pointers, and free throws. Multiplying by z (likely a z-score or a custom scaling factor) adjusts the percentage so its impact on the final score is proportional to the rest of the counting stats. - <strong>-3(TOV) – Turnovers:</strong> Total times the player loses possession to the opposing team, heavily penalized at -3 points each to punish careless ball-handling. - <strong>STL – Steals:</strong> Total times the player takes the ball away from an opponent, given a baseline weight of 1 point. - <strong>2(BLK) – Blocks:</strong> Total opponent shot attempts deflected by the player, weighted at 2 points each to emphasize rim protection. - <strong>REB – Total Rebounds:</strong> Combined offensive and defensive rebounds secured by the player, given a baseline weight of 1 point. - <strong>0.5(Net +/-) – Net Plus/Minus:</strong> The team’s point differential (points scored minus points allowed) while the player is on the court, scaled by 0.5 to factor in overall team impact without letting lineup luck dominate the individual score.</p>
 <section id="rationale-behind-analytical-weighting-choices" class="level2">
 <h2 class="anchored" data-anchor-id="rationale-behind-analytical-weighting-choices">3.1 Rationale Behind Analytical &amp; Weighting Choices</h2>
 <p>Point guards are typically not as tall or heavy as other basketball players, and are expected to make plays for their team and create scoring opportunities through reading the court and handling the ball. With this in mind, we decided to use the weights listed above, with rebounds and blocks weighted more highly, as they indicate offensive aggressiveness and playmaking which is typically relegated to other roles.</p>
@@ -240,11 +241,25 @@ window.Quarto = {
 </section>
 <section id="references-contributions-disclosures" class="level1">
 <h1>6. References, Contributions &amp; Disclosures</h1>
-<p><strong>Data</strong> <a href="https://basketball-reference.com">basketball-reference.com</a></p>
-<p><strong>Contributors</strong> Rich Huang - built the scraper package and repository, tutorial, and conducted EDA Henri Ly - built the streamlit app, wrote the technical report, and ensured reproducibility</p>
-<p><strong>AI Assistance Disclosure</strong> AI was used for formatting, help with code syntax, and aesthetics.</p>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<ul>
+<li><a href="https://basketball-reference.com">basketball-reference.com</a></li>
+</ul>
+</section>
+<section id="contributors" class="level3">
+<h3 class="anchored" data-anchor-id="contributors">Contributors</h3>
+<ul>
+<li><strong>Rich Huang</strong> - built the scraper package and repository, tutorial, and conducted EDA</li>
+<li><strong>Henri Ly</strong> - built the streamlit app, wrote the technical report, and ensured reproducibility</li>
+</ul>
+</section>
+<section id="ai-assistance-disclosure" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assistance-disclosure">AI Assistance Disclosure</h3>
+<p>AI was used for formatting, help with code syntax, and aesthetics.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
