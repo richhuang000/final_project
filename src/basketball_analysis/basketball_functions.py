@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 import time
 
 # Scrapes basketball-reference for their per game datasets
+# and returns a dictionary of DataFrames
 def per_game_dataset(start_year, end_year):
     datasets = {}
     for year in range(start_year, end_year + 1):
@@ -13,7 +14,8 @@ def per_game_dataset(start_year, end_year):
         time.sleep(3.5)
     return datasets
 
-# Scrapes basketball-reference for their totals datasets
+# Scrapes basketball-reference for their totals datasets 
+# and returns a dictionary of DataFrames
 def totals_dataset(start_year, end_year):
     datasets = {}
     for year in range(start_year, end_year + 1):
@@ -23,6 +25,7 @@ def totals_dataset(start_year, end_year):
     return datasets
 
 # Scrapes basketball-reference for their advanced datasets
+# and returns a dictionary of DataFrames
 def advanced_dataset(start_year, end_year):
     datasets = {}
     for year in range(start_year, end_year + 1):
@@ -32,6 +35,7 @@ def advanced_dataset(start_year, end_year):
     return datasets
 
 # Scrapes basketball-reference for their play-by-play datasets
+# and returns a dictionary of DataFrames
 def play_by_play_dataset(start_year, end_year):
     datasets = {}
     for year in range(start_year, end_year + 1):
@@ -41,6 +45,7 @@ def play_by_play_dataset(start_year, end_year):
     return datasets
 
 # Scrapes basketball-reference for their adjusted shooting datasets
+# and returns a dictionary of DataFrames
 def adj_shooting_dataset(start_year, end_year):
     datasets = {}
     for year in range(start_year, end_year + 1):

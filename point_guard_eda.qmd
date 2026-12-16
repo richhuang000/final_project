@@ -1,0 +1,104 @@
+## Exploratory Analysis
+
+The official NBA website heavily restricts basic requests, so we selected [Basketball-Reference](https://www.basketball-reference.com/) to create our datasets because of its vast amount of player data and its accessibility.
+
+```{python}
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
+import time
+import matplotlib.pyplot as plt
+from basketball_analysis import *
+```
+
+Using the player_scores() function from the package, we create a DataFrame to analyze who the top point guards are in the 21st century based on the following grading metric:
+$$
+\text{Score} = 1.5(\text{PTS}) + 2(\text{AST}) + z(\text{TS\%}) - 3(\text{TOV}) + \text{STL} + 2(\text{BLK}) + \text{REB} + 0.5(\text{Net +/-})
+$$
+
+We used a weighted composite score that standardizes True Shooting Percentage (`ts_pct`) via z-score within each season.
+
+```{python}
+top_pgs = player_scores(2000,2026,"PG")
+```
+
+```{python}
+top_pgs
+```
+
+Visualization of the DataFrame:
+```{python}
+pg_freq = top_pgs["player"].value_counts()
+pg_freq.plot.bar(
+    x="player",
+    y="count",
+    title="Top-Ranked Point Guard Appearances (2000–2026)",
+    xlabel="Player",
+    ylabel="Number of Seasons"
+)
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+```
+
+According to our table, Chris Paul appears the most on the list with six, therefore making him our greatest point guard of the 21st century so far. Luka Doncic is not too far behind with four, and his career is still going strong. It's very possible that he will eventually be recognized as the best point guard of the 21st century.
+
+Given that Chris Paul is our greatest point guard, let's investigate how much higher he scored compared to the other point guards in the years he won. We first create a dictionary of DataFrames that includes the variables in our grading method.
+```{python}
+chris_dfs = player_grading_df(2008,2015,"PG")
+```
+
+We run the grader() function for the years Chris Paul was the best point guard for, then subtract his score from the second place point guard to observe how dominant he was.
+```{python}
+score_differential = []
+for year in range(2008, 2013):
+    point_guards = grader(chris_dfs[year])
+    difference = point_guards["score"].iloc[0] - point_guards["score"].iloc[1]
+    score_differential.append(difference)
+
+point_guard_2015 = grader(chris_dfs[2015])
+difference_2015 = point_guard_2015["score"].iloc[0] - point_guard_2015["score"].iloc[1]
+
+score_differential.append(difference_2015)
+
+print(pd.Series(score_differential).mean())
+```
+
+On average, Chris Paul's grade is higher than the second place poing guard by 6.88. Let's see how the other top point guards compare.
+
+```{python}
+pg_dfs = player_grading_df(2000,2026,"PG")
+```
+
+```{python}
+score_differentials = []
+for year, df in pg_dfs.items():
+    point_guards = grader(df)
+    difference = point_guards["score"].iloc[0] - point_guards["score"].iloc[1]
+    score_differentials.append({
+        "year": year,
+        "player": point_guards["name_display"].iloc[0],
+        "difference": difference
+    })
+
+pg_dominance = pd.DataFrame(score_differentials)
+pg_dominance
+```
+
+Since some players only appear once, we will manually inspect the table because comparisons of averages will be heavily skewed toward players with less data entries. In 2009, Chris Paul had the highest difference in his score compared to other top point guards.
+
+We also wanted to investigate if there's a trend in the composite score throughout the years.
+```{python}
+top_pgs.plot.line(
+    x="year",
+    y="score",
+    title="Score Distribution (2000–2026)",
+    xlabel="Year",
+    ylabel="Composite Score"
+)
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
+```
+
+The graph is erratic and does not indicate concrete patterns, indicating that there is no significant improvement among point guards over the years.
