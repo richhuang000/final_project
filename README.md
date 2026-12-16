@@ -40,7 +40,7 @@ uv sync
 Run the full scraping, merging, and grading pipeline for a range of seasons and filter by position (e.g., `"PG"` for point guards):
 
 ```python
-from basketball_analysis import player_scores
+from basketball_analysis.basketball_functions import player_scores
 
 # Scrape 2023–2024 seasons and rank the top Point Guard each year
 top_pgs = player_scores(start_year=2023, end_year=2024, position="PG")
